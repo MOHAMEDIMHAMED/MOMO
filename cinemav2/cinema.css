@@ -1,0 +1,169 @@
+:root {
+    --primary: #e50914;
+    --dark: #141414;
+    --grey: #222;
+}
+
+body { background: var(--dark); color: white; font-family: sans-serif; margin: 0; }
+
+/* Navigation */
+nav { 
+    padding: 1rem 5%; 
+    background: #000; 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    border-bottom: 2px solid var(--primary); 
+}
+
+/* Main title styling: Old English-style */
+nav h1 {
+    font-family: 'Old English Text MT', 'Uncial Antiqua', 'Blackletter', 'Times New Roman', serif;
+    font-weight: 700;
+    letter-spacing: 1px;
+    font-size: 3.0rem;
+    text-transform: none;
+}
+
+/* Make the first letter (B) stand out */
+nav h1::first-letter {
+    color: var(--primary);
+    font-size: 3.6rem;
+    font-weight: 900;
+    margin-right: 6px;
+    line-height: 1;
+}
+
+/* Login Screen Styles */
+#login-screen {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+   
+    background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), 
+                url('blackbox.png');
+    background-size: 70%;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+/* Let's make the login box pop against the background */
+#login-screen .modal-content {
+    background: rgba(26, 26, 26, 0.85); /* Semi-transparent dark */
+    backdrop-filter: blur(10px); /* Modern frosted-glass effect */
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+    padding: 40px;
+}
+
+.login-input {
+    width: 90%;
+    padding: 12px;
+    margin: 10px 0;
+    background: #333;
+    border: 1px solid #444;
+    color: white;
+    border-radius: 4px;
+}
+
+/* Movie Grid */
+#movie-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 30px;
+    padding: 40px 5%;
+}
+
+.movie-card {
+    background: #1e1e1e;
+    border-radius: 15px;
+    overflow: hidden;
+    transition: transform 0.3s ease;
+    border: 1px solid #333;
+}
+
+.movie-card:hover { transform: translateY(-10px); }
+
+.movie-card img {
+    width: 100%;
+    height: 450px;
+    object-fit: cover;
+}
+
+.movie-info { padding: 20px; text-align: left; }
+
+.time-badge {
+    background: #333;
+    padding: 5px 10px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    color: #ffc107;
+}
+
+.movie-date {
+    font-size: 0.9rem;
+    color: #bbb;
+    display: block;
+    margin-bottom: 5px;
+}
+
+/* Modals & Overlays */
+.overlay {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.85); display: flex; justify-content: center; align-items: center;
+    z-index: 1000;
+}
+
+.modal-content { 
+    background: #1a1a1a; 
+    padding: 30px; 
+    border-radius: 15px; 
+    text-align: center; 
+    width: 90%; 
+    max-width: 400px; 
+}
+
+/* Admin Specific */
+.admin-box { max-width: 500px; max-height: 80vh; overflow-y: auto; text-align: left; }
+.admin-box input { 
+    width: 100%; 
+    padding: 10px; 
+    margin: 5px 0; 
+    background: #333; 
+    border: 1px solid #444; 
+    color: white; 
+    border-radius: 5px; 
+}
+
+.admin-item { 
+    display: flex; justify-content: space-between; align-items: center; 
+    padding: 10px; border-bottom: 1px solid #444; background: #222; margin-top: 5px;
+}
+
+/* Seats */
+.screen { background: white; height: 5px; margin: 20px 0; box-shadow: 0 0 10px #fff; }
+#seat-map { display: grid; grid-template-columns: repeat(8, 1fr); gap: 8px; margin: 20px 0; }
+.seat { width: 30px; height: 25px; background: #444; border-radius: 4px; cursor: pointer; font-size: 10px; line-height: 25px; text-align: center;}
+.seat.selected { background: var(--primary); }
+.seat.occupied { background: #111; color: #333; cursor: not-allowed; }
+
+/* Buttons */
+button { padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; margin: 5px; font-weight: bold; }
+.btn-confirm { background: var(--primary); color: white; }
+#login-screen .btn-confirm { 
+    width: 100%; 
+    font-family: 'Old English Text MT', 'Uncial Antiqua', 'Blackletter', 'Times New Roman', serif;
+    font-size: 1.1rem;
+}
+.btn-cancel { background: transparent; color: #888; }
+.btn-admin-nav { background: #333; color: white; font-size: 0.8rem; }
+.btn-delete { background: #ff4444; color: white; padding: 5px 10px; font-size: 12px; }
+
+/* Receipt */
+.receipt-card { background: white; color: black; }
+.id-badge { font-family: monospace; background: #eee; padding: 5px; border-radius: 4px; }
+.total-line { font-size: 1.2rem; border-top: 1px solid #ddd; padding-top: 10px; }
+
+/* Global Utilities */
+.hidden { display: none !important; }
